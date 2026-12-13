@@ -512,8 +512,19 @@ button:focus-visible,
 
 .mode-popup.has-dhw-row {
   border-radius: 18px;
-  padding: 6px 8px;
+  padding: 8px 10px 7px 10px;
   gap: 5px;
+}
+
+.pop-section-title {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--htc-muted);
+  text-align: center;
+  line-height: 1;
+  padding: 1px 0 2px 0;
 }
 
 .pop-row {
@@ -526,16 +537,8 @@ button:focus-visible,
 .pop-divider {
   width: 100%;
   height: 1px;
+  margin: 2px 0;
   background: var(--htc-divider);
-}
-
-.pop-item.is-dhw-on {
-  color: var(--htc-dhw);
-  background: rgba(192, 132, 252, 0.14);
-}
-
-.pop-item.is-all-off {
-  color: var(--htc-muted);
 }
 
 .pop-item {
@@ -559,8 +562,26 @@ button:focus-visible,
 
 .pop-item.is-active {
   font-weight: 700;
-  background: rgba(251, 146, 60, 0.16);
+  background: rgba(148, 163, 184, 0.20);
   color: var(--htc-text);
+}
+
+.pop-item.is-active-heat {
+  background: rgba(251, 146, 60, 0.18);
+}
+
+.pop-item.is-active-cool {
+  background: rgba(56, 189, 248, 0.18);
+}
+
+.pop-item.is-active-auto {
+  background: linear-gradient(90deg, rgba(251, 146, 60, 0.16), rgba(56, 189, 248, 0.16));
+}
+
+.pop-item.is-dhw-active {
+  font-weight: 700;
+  color: var(--htc-text);
+  background: rgba(192, 132, 252, 0.20);
 }
 
 .pop-item.is-confirm {

@@ -338,7 +338,13 @@ const HARNESS_HTML = `<!DOCTYPE html>
       );
       const allOffCard = mounted[5].card;
       allOffCard.shadowRoot.querySelector('.center-orb').click();
-      assert('popup_has_2_rows_for_dhw_off', Boolean(allOffCard.shadowRoot.querySelector('.mode-popup.has-dhw-row')));
+      const popTitles = Array.from(allOffCard.shadowRoot.querySelectorAll('.pop-section-title')).map((e) => e.textContent);
+      assert(
+        'popup_has_2_titled_sections_ruimte_heet_water',
+        Boolean(allOffCard.shadowRoot.querySelector('.mode-popup.has-dhw-row')) &&
+          popTitles[0] === 'RUIMTE' &&
+          popTitles[1] === 'HEET WATER',
+      );
       assert(
         'all_off_shows_alles_uit_and_boiler_uit',
         allOffCard.shadowRoot.querySelector('.target-line').textContent.includes('Alles uit') &&

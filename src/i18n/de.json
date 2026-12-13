@@ -34,6 +34,8 @@
     "all_off_sub": "Alles aus",
     "dhw_toggle_on": "Warmwasser: Ein",
     "dhw_toggle_off": "Warmwasser: Aus",
+    "popup_space": "RAUM",
+    "popup_dhw": "WARMWASSER",
     "all_off_action": "Alles aus",
     "boiler_off_tag": "aus",
     "outside": "Außen",

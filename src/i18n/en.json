@@ -34,6 +34,8 @@
     "all_off_sub": "All off",
     "dhw_toggle_on": "Hot water: On",
     "dhw_toggle_off": "Hot water: Off",
+    "popup_space": "SPACE",
+    "popup_dhw": "HOT WATER",
     "all_off_action": "All off",
     "boiler_off_tag": "off",
     "outside": "Outside",

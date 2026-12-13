@@ -325,17 +325,20 @@ export class HeatpumpThermostatCard extends HTMLElement {
     this.render();
   }
 
-  private toggleDhwPower(): void {
+  private selectDhwMode(targetMode: 'off' | 'heat'): void {
     if (!this._hass || !this._config?.dhwClimate || !this._lastResolved) return;
-    const isCurrentlyOn = this._lastResolved.dhwEnabled === true;
-    const targetMode = isCurrentlyOn ? 'off' : 'heat';
-    const confirmKey = 'dhw_off';
+    const currentMode = this._lastResolved.dhwEnabled === false ? 'off' : 'heat';
+    if (currentMode === targetMode) {
+      this.closeOverlays(true);
+      return;
+    }
 
+    const confirmKey = `dhw_${targetMode}`;
     if (targetMode === 'off' && this._config.confirmModes.has('off') && this._confirmMode !== confirmKey) {
       this._confirmMode = confirmKey;
       this.armConfirmTimer();
       const tr = getTranslations(this._lastResolved.locale);
-      this.announce(`${tr.labels.confirm_prompt} ${tr.labels.dhw_toggle_off}?`);
+      this.announce(`${tr.labels.confirm_prompt} ${tr.labels.popup_dhw} ${tr.modes.off}?`);
       this.render();
       return;
     }
@@ -351,46 +354,6 @@ export class HeatpumpThermostatCard extends HTMLElement {
         hvac_mode: targetMode,
       })
       .catch(() => this.render());
-    this.render();
-  }
-
-  private turnAllOff(): void {
-    if (!this._hass || !this._config || !this._lastResolved) return;
-    const confirmKey = 'all_off';
-
-    // Always require 2-tap confirmation for "All Off" (both Space + DHW)
-    if (this._confirmMode !== confirmKey) {
-      this._confirmMode = confirmKey;
-      this.armConfirmTimer();
-      const tr = getTranslations(this._lastResolved.locale);
-      this.announce(`${tr.labels.confirm_prompt} ${tr.labels.all_off_action}?`);
-      this.render();
-      return;
-    }
-
-    this._confirmMode = null;
-    this._confirmFocused = false;
-    this.clearConfirmTimer();
-    this._menuOpen = false;
-
-    const calls: Promise<unknown>[] = [];
-    if (this._lastResolved.availableModes.includes('off') && this._lastResolved.roomHvacMode !== 'off') {
-      calls.push(
-        this._hass.callService('climate', 'set_hvac_mode', {
-          entity_id: this._config.entity,
-          hvac_mode: 'off',
-        }),
-      );
-    }
-    if (this._config.dhwClimate && this._lastResolved.dhwSupportsOff && this._lastResolved.dhwEnabled !== false) {
-      calls.push(
-        this._hass.callService('climate', 'set_hvac_mode', {
-          entity_id: this._config.dhwClimate,
-          hvac_mode: 'off',
-        }),
-      );
-    }
-    void Promise.allSettled(calls).then(() => this.render());
     this.render();
   }
 
@@ -1081,13 +1044,26 @@ export class HeatpumpThermostatCard extends HTMLElement {
     const popup = el('div', `mode-popup${showDhwRow ? ' has-dhw-row' : ''}`);
     popup.setAttribute('role', 'menu');
 
+    if (showDhwRow) {
+      popup.appendChild(el('div', 'pop-section-title', tr.labels.popup_space));
+    }
+
     const row1 = el('div', 'pop-row');
     st.availableModes.forEach((mode, idx) => {
       const isActive = st.roomHvacMode === mode;
       const isConfirm = this._confirmMode === mode;
+      const activeModeCls = isActive
+        ? mode === 'heat'
+          ? ' is-active is-active-heat'
+          : mode === 'cool'
+            ? ' is-active is-active-cool'
+            : mode === 'auto' || mode === 'heat_cool'
+              ? ' is-active is-active-auto'
+              : ' is-active'
+        : '';
       const item = el(
         'button',
-        `pop-item${isActive ? ' is-active' : ''}${isConfirm ? ' is-confirm' : ''}`,
+        `pop-item${activeModeCls}${isConfirm ? ' is-confirm' : ''}`,
       );
       item.type = 'button';
       item.setAttribute('role', 'menuitemradio');
@@ -1122,75 +1098,47 @@ export class HeatpumpThermostatCard extends HTMLElement {
 
     if (showDhwRow) {
       popup.appendChild(el('div', 'pop-divider'));
-      const row2 = el('div', 'pop-row');
+      popup.appendChild(el('div', 'pop-section-title', tr.labels.popup_dhw));
 
-      // DHW independent On/Off toggle
+      const row2 = el('div', 'pop-row');
       const dhwOn = st.dhwEnabled === true;
-      const isDhwConfirm = this._confirmMode === 'dhw_off';
-      const dhwBtn = el(
-        'button',
-        `pop-item${dhwOn && !isDhwConfirm ? ' is-dhw-on' : ''}${isDhwConfirm ? ' is-confirm' : ''}`,
-      );
-      dhwBtn.type = 'button';
-      dhwBtn.setAttribute('role', 'menuitemcheckbox');
-      dhwBtn.setAttribute('aria-checked', String(dhwOn));
       const cDhw = isLight ? '#7C3AED' : '#C084FC';
       const cMuted = isLight ? '#64748B' : '#9CA3AF';
-      dhwBtn.appendChild(createIcon('drop', 14, dhwOn ? cDhw : cMuted));
-      const dhwTxt = isDhwConfirm
-        ? `${tr.labels.confirm_prompt} ${tr.labels.dhw_toggle_off}?`
-        : dhwOn
-          ? tr.labels.dhw_toggle_on
-          : tr.labels.dhw_toggle_off;
-      dhwBtn.appendChild(el('span', undefined, dhwTxt));
-      dhwBtn.addEventListener('click', (ev) => {
-        ev.stopPropagation();
-        this.toggleDhwPower();
-      });
-      dhwBtn.addEventListener('focus', () => {
-        if (this._confirmMode === 'dhw_off') this._confirmFocused = true;
-      });
-      dhwBtn.addEventListener('blur', () => {
-        if (this._confirmMode === 'dhw_off') {
-          this._confirmFocused = false;
-          this.armConfirmTimer();
-        }
-      });
-      row2.appendChild(dhwBtn);
 
-      // Quick "All Off" button (always 2-tap confirmed)
-      if (st.availableModes.includes('off')) {
-        const isAllConfirm = this._confirmMode === 'all_off';
-        const allBtn = el(
+      const dhwOptions: Array<{ mode: 'off' | 'heat'; label: string; icon: IconName; color: string; active: boolean }> = [
+        { mode: 'off', label: tr.modes.off, icon: 'power', color: cMuted, active: !dhwOn },
+        { mode: 'heat', label: tr.modes.heat, icon: 'drop', color: cDhw, active: dhwOn },
+      ];
+
+      for (const opt of dhwOptions) {
+        const confirmKey = `dhw_${opt.mode}`;
+        const isConfirm = this._confirmMode === confirmKey;
+        const activeCls = opt.active ? (opt.mode === 'heat' ? ' is-dhw-active' : ' is-active') : '';
+        const btn = el(
           'button',
-          `pop-item is-all-off${isAllConfirm ? ' is-confirm' : ''}`,
+          `pop-item${activeCls}${isConfirm ? ' is-confirm' : ''}`,
         );
-        allBtn.type = 'button';
-        allBtn.setAttribute('role', 'menuitem');
-        allBtn.appendChild(createIcon('power', 14, isAllConfirm ? 'currentColor' : cMuted));
-        allBtn.appendChild(
-          el(
-            'span',
-            undefined,
-            isAllConfirm
-              ? `${tr.labels.confirm_prompt} ${tr.labels.all_off_action}?`
-              : tr.labels.all_off_action,
-          ),
+        btn.type = 'button';
+        btn.setAttribute('role', 'menuitemradio');
+        btn.setAttribute('aria-checked', String(opt.active));
+        btn.appendChild(createIcon(opt.icon, 14, opt.color));
+        btn.appendChild(
+          el('span', undefined, isConfirm ? `${tr.labels.confirm_prompt} ${opt.label}?` : opt.label),
         );
-        allBtn.addEventListener('click', (ev) => {
+        btn.addEventListener('click', (ev) => {
           ev.stopPropagation();
-          this.turnAllOff();
+          this.selectDhwMode(opt.mode);
         });
-        allBtn.addEventListener('focus', () => {
-          if (this._confirmMode === 'all_off') this._confirmFocused = true;
+        btn.addEventListener('focus', () => {
+          if (this._confirmMode === confirmKey) this._confirmFocused = true;
         });
-        allBtn.addEventListener('blur', () => {
-          if (this._confirmMode === 'all_off') {
+        btn.addEventListener('blur', () => {
+          if (this._confirmMode === confirmKey) {
             this._confirmFocused = false;
             this.armConfirmTimer();
           }
         });
-        row2.appendChild(allBtn);
+        row2.appendChild(btn);
       }
 
       popup.appendChild(row2);

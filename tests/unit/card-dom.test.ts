@@ -201,7 +201,7 @@ describe('HeatpumpThermostatCard DOM, Accessibility, XSS & Lifecycle', () => {
     expect(pop?.textContent).toContain('1,40 bar');
   });
 
-  it('shows 2-row mode popup with DHW toggle and 2-tap All Off when dhw_climate supports off', async () => {
+  it('shows 2-section mode popup with centered subtitles (RUIMTE / HEET WATER) and 2-tap confirm on DHW off', async () => {
     const card = document.createElement('heatpump-thermostat-card') as HeatpumpThermostatCard;
     document.body.appendChild(card);
     const statesWithDhwOff: Record<string, HassEntity> = {
@@ -222,28 +222,28 @@ describe('HeatpumpThermostatCard DOM, Accessibility, XSS & Lifecycle', () => {
     });
     card.hass = hass;
 
-    // Open mode popup -> has 2 rows (Space modes + DHW toggle + Alles uit)
+    // Open mode popup -> has 2 centered subtitles (RUIMTE + HEET WATER) and 2 matching rows
     card.shadowRoot!.querySelector<HTMLButtonElement>('.center-orb')!.click();
     const popup = card.shadowRoot!.querySelector('.mode-popup.has-dhw-row')!;
     expect(popup).not.toBeNull();
+    const titles = Array.from(popup.querySelectorAll('.pop-section-title')).map((el) => el.textContent);
+    expect(titles).toEqual(['RUIMTE', 'HEET WATER']);
 
-    // Tap "Alles uit" once -> asks confirmation, zero calls yet
-    const allOffBtn = Array.from(popup.querySelectorAll<HTMLButtonElement>('.pop-item')).find((b) =>
-      b.textContent?.includes('Alles uit'),
-    )!;
-    allOffBtn.click();
+    const rows = popup.querySelectorAll('.pop-row');
+    expect(rows.length).toBe(2);
+    const dhwBtns = Array.from(rows[1]!.querySelectorAll<HTMLButtonElement>('.pop-item'));
+    expect(dhwBtns.map((b) => b.textContent)).toEqual(['Uit', 'Verwarmen']);
+
+    // Tap DHW "Uit" once -> asks confirmation, zero calls yet
+    dhwBtns[0]!.click();
     expect(hass.callService).not.toHaveBeenCalled();
 
-    // Second tap confirms -> sets BOTH room and DHW to 'off'!
-    const confirmAll = card.shadowRoot!.querySelector<HTMLButtonElement>('.pop-item.is-confirm')!;
-    confirmAll.click();
+    // Second tap confirms -> sets climate.hp_dhw to 'off'!
+    const confirmDhw = card.shadowRoot!.querySelector<HTMLButtonElement>('.pop-item.is-confirm')!;
+    confirmDhw.click();
     await Promise.resolve();
 
-    expect(hass.callService).toHaveBeenCalledTimes(2);
-    expect(hass.callService).toHaveBeenCalledWith('climate', 'set_hvac_mode', {
-      entity_id: 'climate.hp_room',
-      hvac_mode: 'off',
-    });
+    expect(hass.callService).toHaveBeenCalledTimes(1);
     expect(hass.callService).toHaveBeenCalledWith('climate', 'set_hvac_mode', {
       entity_id: 'climate.hp_dhw',
       hvac_mode: 'off',
