@@ -2,6 +2,14 @@
 
 A zero-dependency, Nest-inspired segmented precision thermostat card for **Home Assistant** (HACS / Marketplace ready), designed for air-to-water heat pumps with a generic open-source core, a built-in **Daikin Altherma P1P2MQTT** profile, and a standalone multilingual error-code library.
 
+## Screenshots
+
+### Dark Mode
+![Heatpump Thermostat Card — Dark Mode](docs/screenshots/showcase-dark.png)
+
+### Light Mode (Auto Cooling, Glacier Defrost & Daikin P1P2 Fault Decoding)
+![Heatpump Thermostat Card — Light Mode](docs/screenshots/showcase-light.png)
+
 ## Highlights
 
 - **Clear Color Grammar (Ring = Mode, Temperature = Action):**
