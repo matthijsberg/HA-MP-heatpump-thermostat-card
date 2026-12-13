@@ -76,6 +76,8 @@ export function normalizeConfig(rawInput: CardConfig): NormalizedConfig {
 
   const dhwControl: DhwControlMode =
     raw.dhw_control === 'boiler' || raw.dhw_control === 'room' ? raw.dhw_control : 'toggle';
+  const showDhw: 'auto' | boolean =
+    typeof raw.show_dhw === 'boolean' ? raw.show_dhw : 'auto';
 
   const errorCodeFormat: ErrorCodeFormat = raw.error_code_format === 'dec' ? 'dec' : 'hex';
 
@@ -205,6 +207,7 @@ export function normalizeConfig(rawInput: CardConfig): NormalizedConfig {
     dhwTempEntity,
     dhwEnabledEntity,
     dhwControl,
+    showDhw,
     errorCodeFormat,
     errorCode1Entity,
     errorCode2Entity,
@@ -504,31 +507,40 @@ export function resolveCardState(
 
   const buhActive = config.buhEntity ? isBinaryOn(hass.states[config.buhEntity]) : false;
 
-  // Boiler readings & independent DHW enabled/disabled state
-  const boilerTemp =
-    (isEntityAvailable(dhwTempSensor) ? toFiniteNumber(dhwTempSensor.state) : null) ??
-    (isEntityAvailable(dhwClimateEntity)
-      ? toFiniteNumber(dhwClimateEntity.attributes?.current_temperature)
-      : null);
-  const boilerTarget = isEntityAvailable(dhwClimateEntity)
-    ? toFiniteNumber(dhwClimateEntity.attributes?.temperature)
+  const dhwConfigured = Boolean(config.dhwClimate || config.dhwTempEntity || config.dhwEnabledEntity);
+  const dhwFeatureEnabled = config.showDhw === false ? false : config.showDhw === true ? true : dhwConfigured;
+
+  // Boiler readings & independent DHW enabled/disabled state (omitted completely when device has no DHW)
+  const boilerTemp = dhwFeatureEnabled
+    ? (isEntityAvailable(dhwTempSensor) ? toFiniteNumber(dhwTempSensor.state) : null) ??
+      (isEntityAvailable(dhwClimateEntity)
+        ? toFiniteNumber(dhwClimateEntity.attributes?.current_temperature)
+        : null)
     : null;
+  const boilerTarget =
+    dhwFeatureEnabled && isEntityAvailable(dhwClimateEntity)
+      ? toFiniteNumber(dhwClimateEntity.attributes?.temperature)
+      : null;
 
   const dhwEnabledEnt = config.dhwEnabledEntity ? hass.states[config.dhwEnabledEntity] : undefined;
   let dhwEnabled: boolean | null = null;
-  if (isEntityAvailable(dhwClimateEntity)) {
-    dhwEnabled = dhwClimateEntity.state.trim().toLowerCase() !== 'off';
-  } else if (isEntityAvailable(dhwEnabledEnt)) {
-    dhwEnabled = isBinaryOn(dhwEnabledEnt);
+  if (dhwFeatureEnabled) {
+    if (isEntityAvailable(dhwClimateEntity)) {
+      dhwEnabled = dhwClimateEntity.state.trim().toLowerCase() !== 'off';
+    } else if (isEntityAvailable(dhwEnabledEnt)) {
+      dhwEnabled = isBinaryOn(dhwEnabledEnt);
+    }
   }
 
   const dhwModes =
-    isEntityAvailable(dhwClimateEntity) && Array.isArray(dhwClimateEntity.attributes?.hvac_modes)
+    dhwFeatureEnabled &&
+    isEntityAvailable(dhwClimateEntity) &&
+    Array.isArray(dhwClimateEntity.attributes?.hvac_modes)
       ? dhwClimateEntity.attributes.hvac_modes
           .map((m) => normalizeYamlToken(m))
           .filter((m): m is string => m !== null)
       : [];
-  const dhwSupportsOff = dhwModes.includes('off') && dhwModes.some((m) => m !== 'off');
+  const dhwSupportsOff = dhwFeatureEnabled && dhwModes.includes('off') && dhwModes.some((m) => m !== 'off');
 
   // Degraded unavailable primary climate entity
   if (!isEntityAvailable(roomEntity)) {
@@ -626,7 +638,7 @@ export function resolveCardState(
     defrostFromHvacAction ||
     (config.defrostEntity ? isBinaryOn(hass.states[config.defrostEntity]) : false);
 
-  const dhwActive = resolvedAction === 'dhw';
+  const dhwActive = dhwFeatureEnabled && resolvedAction === 'dhw';
 
   // Determine activeView (room vs dhw)
   let activeView: 'room' | 'dhw' = 'room';
@@ -638,7 +650,7 @@ export function resolveCardState(
     } else {
       activeView = 'dhw';
     }
-  } else if (opts.viewOverride === 'dhw' && (dhwClimateEntity || dhwTempSensor)) {
+  } else if (dhwFeatureEnabled && opts.viewOverride === 'dhw' && (dhwClimateEntity || dhwTempSensor)) {
     activeView = 'dhw';
   }
 

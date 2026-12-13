@@ -74,6 +74,7 @@ export interface CardConfig {
   dhw_temp_entity?: string;
   dhw_enabled_entity?: string;
   dhw_control?: DhwControlMode;
+  show_dhw?: 'auto' | boolean;
 
   error_code_format?: ErrorCodeFormat;
   error_code1_entity?: string;
@@ -117,6 +118,7 @@ export interface NormalizedConfig {
   dhwTempEntity?: string;
   dhwEnabledEntity?: string;
   dhwControl: DhwControlMode;
+  showDhw: 'auto' | boolean;
 
   errorCodeFormat: ErrorCodeFormat;
   errorCode1Entity?: string;

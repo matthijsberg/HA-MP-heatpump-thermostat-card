@@ -268,6 +268,42 @@ describe('HeatpumpThermostatCard DOM, Accessibility, XSS & Lifecycle', () => {
     expect(card.shadowRoot!.querySelector('.target-line')?.textContent).toContain('Alleen heet water');
   });
 
+  it('completely hides all DHW UI (popup section, footer boiler, summer label) on AC / space-only thermostats without DHW', () => {
+    const acCard = document.createElement('heatpump-thermostat-card') as HeatpumpThermostatCard;
+    document.body.appendChild(acCard);
+    acCard.setConfig({
+      entity: 'climate.ac_bedroom',
+      name: 'Slaapkamer Airco',
+    });
+    acCard.hass = makeHass({
+      'climate.ac_bedroom': {
+        entity_id: 'climate.ac_bedroom',
+        state: 'off',
+        attributes: {
+          friendly_name: 'Slaapkamer Airco',
+          supported_features: 1,
+          hvac_modes: ['off', 'heat', 'cool', 'auto'],
+          current_temperature: 22.0,
+          temperature: 20.0,
+          min_temp: 16,
+          max_temp: 30,
+          target_temp_step: 0.5,
+        },
+      },
+    });
+
+    // Off state shows standard UIT (never CV UIT / Alleen heet water)
+    expect(acCard.shadowRoot!.querySelector('.sym-top')?.textContent).toContain('UIT');
+    expect(acCard.shadowRoot!.querySelector('.sym-top')?.textContent).not.toContain('CV UIT');
+    expect(acCard.shadowRoot!.querySelector('.card-footer')).toBeNull();
+
+    // Open mode popup -> single compact pill row, zero RUIMTE / HEET WATER subtitles!
+    acCard.shadowRoot!.querySelector<HTMLButtonElement>('.center-orb')!.click();
+    expect(acCard.shadowRoot!.querySelector('.mode-popup.has-dhw-row')).toBeNull();
+    expect(acCard.shadowRoot!.querySelectorAll('.pop-section-title').length).toBe(0);
+    expect(acCard.shadowRoot!.querySelectorAll('.pop-row').length).toBe(1);
+  });
+
   it('editor preserves nested YAML-only keys (action_map, confirm_modes) on config-changed', () => {
     const editor = document.createElement('heatpump-thermostat-card-editor') as HeatpumpThermostatCardEditor;
     document.body.appendChild(editor);
