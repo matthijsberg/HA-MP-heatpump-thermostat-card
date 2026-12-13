@@ -1,0 +1,65 @@
+{
+  "status": {
+    "heating": "VERWARMEN",
+    "cooling": "KOELEN",
+    "dhw": "HEET WATER",
+    "standby": "STAND-BY",
+    "off": "UIT",
+    "error": "STORING [E]",
+    "warning": "WAARSCHUWING [W]",
+    "protection": "BEVEILIGING [P]",
+    "unavailable": "NIET BESCHIKBAAR"
+  },
+  "modes": {
+    "off": "Uit",
+    "heat": "Verwarmen",
+    "cool": "Koelen",
+    "auto": "Auto",
+    "heat_cool": "Auto",
+    "dry": "Ontvochtigen",
+    "fan_only": "Ventileren"
+  },
+  "badges": {
+    "defrost": "DEFROST",
+    "buh": "BUH",
+    "low_pressure": "LAGE DRUK",
+    "code_prefix": "CODE"
+  },
+  "labels": {
+    "target": "Doel",
+    "off_sub": "Warmtepomp uit",
+    "outside": "Buiten",
+    "boiler": "Boiler",
+    "room": "Kamer",
+    "flow": "Flow",
+    "pressure": "Druk",
+    "lwt": "Aanvoer",
+    "rwt": "Retour",
+    "delta_t": "ΔT",
+    "compressor": "Compressor",
+    "power": "Vermogen",
+    "confirm_prompt": "Bevestig",
+    "write_failed": "Instellen mislukt",
+    "close": "Sluiten",
+    "error_details": "Storingdetails",
+    "cause": "Oorzaak",
+    "peek_boiler_hint": "Tik voor boiler",
+    "peek_room_hint": "Tik voor kamer"
+  },
+  "aria": {
+    "more_info": "Meer informatie",
+    "mode_menu": "Modus kiezen",
+    "decrease_temp": "Temperatuur lager",
+    "increase_temp": "Temperatuur hoger",
+    "decrease_heat": "Verwarm-doel lager",
+    "increase_heat": "Verwarm-doel hoger",
+    "decrease_cool": "Koel-doel lager",
+    "increase_cool": "Koel-doel hoger",
+    "decrease_boiler": "Boiler-doel lager",
+    "increase_boiler": "Boiler-doel hoger",
+    "slider_temp": "Doeltemperatuur",
+    "slider_heat": "Verwarm-doeltemperatuur",
+    "slider_cool": "Koel-doeltemperatuur",
+    "slider_boiler": "Boiler-doeltemperatuur"
+  }
+}

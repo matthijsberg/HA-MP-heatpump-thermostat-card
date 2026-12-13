@@ -1,0 +1,138 @@
+{
+  "_unknown": {
+    "title": "Erreur inconnue",
+    "cause": "Consultez le panneau intérieur Daikin (MMI) ou le manuel technique pour ce code."
+  },
+  "7H-*": {
+    "title": "Défaut de débit d'eau",
+    "cause": "Circulation d'eau insuffisante. Vérifiez la pression, la purge, le filtre et le circulateur."
+  },
+  "7H-01": {
+    "title": "Défaut général de débit",
+    "cause": "Le contrôleur de débit ne ferme pas ; vérifiez filtre, air et pompe."
+  },
+  "7H-04": {
+    "title": "Défaut de débit en mode ECS",
+    "cause": "Débit insuffisant pendant la production d'eau chaude. Vérifiez la vanne 3 voies."
+  },
+  "7H-05": {
+    "title": "Défaut de débit en chauffage",
+    "cause": "Débit insuffisant en mode chauffage. Vérifiez vannes, pression et filtre."
+  },
+  "7H-06": {
+    "title": "Défaut de débit refroidissement/dégivrage",
+    "cause": "Débit insuffisant pendant le refroidissement ou le dégivrage."
+  },
+  "7H-08": {
+    "title": "Défaut de débit / Anomalie pompe",
+    "cause": "Anomalie du circulateur en fonctionnement. Vérifiez pompe, alimentation et pression."
+  },
+  "U0-00": {
+    "title": "Manque de fluide frigorigène",
+    "cause": "Charge insuffisante ou fuite de réfrigérant. Contactez un technicien qualifié."
+  },
+  "U2-*": {
+    "title": "Anomalie d'alimentation électrique",
+    "cause": "Chute de tension ou déséquilibre de phase sur l'unité extérieure."
+  },
+  "U2-00": {
+    "title": "Anomalie d'alimentation",
+    "cause": "Baisse de tension secteur ou défaut carte inverter."
+  },
+  "U2-01": {
+    "title": "Sous-tension / déséquilibre",
+    "cause": "Sous-tension ou déséquilibre de phase détecté."
+  },
+  "U4-00": {
+    "title": "Erreur de communication int./ext.",
+    "cause": "Perte de transmission entre l'unité intérieure et extérieure."
+  },
+  "U5-00": {
+    "title": "Erreur communication thermostat",
+    "cause": "Perte de communication avec l'interface utilisateur / MMI."
+  },
+  "80-01": {
+    "title": "Défaut sonde eau entrante",
+    "cause": "Thermistance d'eau retour défectueuse sur l'unité extérieure."
+  },
+  "81-00": {
+    "title": "Défaut sonde eau sortante (R2T)",
+    "cause": "Thermistance départ d'eau (R2T) défectueuse ou coupée."
+  },
+  "89-*": {
+    "title": "Protection antigel échangeur",
+    "cause": "Protection antigel déclenchée. Vérifiez le débit d'eau."
+  },
+  "89-01": {
+    "title": "Antigel pendant dégivrage",
+    "cause": "Température d'eau trop basse pendant le dégivrage."
+  },
+  "89-02": {
+    "title": "Antigel pendant ECS",
+    "cause": "Protection antigel activée en production d'eau chaude."
+  },
+  "89-03": {
+    "title": "Antigel pendant chauffage",
+    "cause": "Protection antigel activée en mode chauffage."
+  },
+  "8F-00": {
+    "title": "Température ECS trop élevée",
+    "cause": "Élévation anormale de la température d'eau en mode ECS."
+  },
+  "A5-00": {
+    "title": "Haute pression / antigel extérieur",
+    "cause": "Coupure haute pression ou protection antigel sur l'unité extérieure."
+  },
+  "AH-00": {
+    "title": "Échec cycle désinfection",
+    "cause": "Le cycle anti-légionellose du ballon ECS ne s'est pas terminé."
+  },
+  "AJ-03": {
+    "title": "Temps de chauffe ECS dépassé",
+    "cause": "Le ballon n'a pas atteint la consigne dans le temps imparti."
+  },
+  "C0-00": {
+    "title": "Défaut capteur de débit",
+    "cause": "Défaillance matérielle ou court-circuit du débitmètre."
+  },
+  "C4-00": {
+    "title": "Défaut sonde échangeur (R3T)",
+    "cause": "Sonde de température échangeur défectueuse ou débranchée."
+  },
+  "C5-00": {
+    "title": "Défaut thermistance échangeur",
+    "cause": "Sonde de température fluide hors plage."
+  },
+  "E1-00": {
+    "title": "Carte unité extérieure défectueuse",
+    "cause": "Défaut interne de la carte inverter extérieure."
+  },
+  "E3-00": {
+    "title": "Pressostat haute pression activé",
+    "cause": "Sécurité haute pression déclenchée ; vérifiez débit et purge."
+  },
+  "E5-00": {
+    "title": "Surchauffe / blocage compresseur",
+    "cause": "Compresseur inverter en surchauffe ou bloqué."
+  },
+  "E6-00": {
+    "title": "Défaut démarrage compresseur",
+    "cause": "Échec de démarrage du compresseur."
+  },
+  "E7-00": {
+    "title": "Défaut ventilateur extérieur",
+    "cause": "Moteur ventilateur bloqué (glace/obstacle) ou défectueux."
+  },
+  "FA-00": {
+    "title": "Pressostat haute pression déclenché",
+    "cause": "Pression de refoulement anormalement élevée."
+  },
+  "HC-00": {
+    "title": "Défaut sonde ballon ECS (R5T)",
+    "cause": "Sonde de température du ballon défectueuse ou déconnectée."
+  },
+  "HJ-10": {
+    "title": "Défaut capteur pression d'eau",
+    "cause": "Anomalie du capteur de pression hydraulique."
+  }
+}

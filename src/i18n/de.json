@@ -1,0 +1,65 @@
+{
+  "status": {
+    "heating": "HEIZEN",
+    "cooling": "KÜHLEN",
+    "dhw": "WARMWASSER",
+    "standby": "STAND-BY",
+    "off": "AUS",
+    "error": "STÖRUNG [E]",
+    "warning": "WARNUNG [W]",
+    "protection": "SCHUTZ [P]",
+    "unavailable": "NICHT VERFÜGBAR"
+  },
+  "modes": {
+    "off": "Aus",
+    "heat": "Heizen",
+    "cool": "Kühlen",
+    "auto": "Auto",
+    "heat_cool": "Auto",
+    "dry": "Entfeuchten",
+    "fan_only": "Lüften"
+  },
+  "badges": {
+    "defrost": "ABTAUEN",
+    "buh": "HEIZSTAB",
+    "low_pressure": "DRUCK NIEDRIG",
+    "code_prefix": "CODE"
+  },
+  "labels": {
+    "target": "Soll",
+    "off_sub": "Wärmepumpe aus",
+    "outside": "Außen",
+    "boiler": "Speicher",
+    "room": "Raum",
+    "flow": "Durchfluss",
+    "pressure": "Druck",
+    "lwt": "Vorlauf",
+    "rwt": "Rücklauf",
+    "delta_t": "ΔT",
+    "compressor": "Verdichter",
+    "power": "Leistung",
+    "confirm_prompt": "Bestätigen",
+    "write_failed": "Änderung fehlgeschlagen",
+    "close": "Schließen",
+    "error_details": "Störungsdetails",
+    "cause": "Ursache",
+    "peek_boiler_hint": "Tippen für Speicher",
+    "peek_room_hint": "Tippen für Raum"
+  },
+  "aria": {
+    "more_info": "Mehr Infos",
+    "mode_menu": "Modus wählen",
+    "decrease_temp": "Temperatur senken",
+    "increase_temp": "Temperatur erhöhen",
+    "decrease_heat": "Heizziel senken",
+    "increase_heat": "Heizziel erhöhen",
+    "decrease_cool": "Kühlziel senken",
+    "increase_cool": "Kühlziel erhöhen",
+    "decrease_boiler": "Speicherziel senken",
+    "increase_boiler": "Speicherziel erhöhen",
+    "slider_temp": "Zieltemperatur",
+    "slider_heat": "Heiz-Zieltemperatur",
+    "slider_cool": "Kühl-Zieltemperatur",
+    "slider_boiler": "Speicher-Zieltemperatur"
+  }
+}

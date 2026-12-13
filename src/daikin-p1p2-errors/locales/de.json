@@ -1,0 +1,138 @@
+{
+  "_unknown": {
+    "title": "Unbekannte Störung",
+    "cause": "Prüfen Sie das Daikin Innengerät (MMI) oder das Servicehandbuch für diesen Fehlercode."
+  },
+  "7H-*": {
+    "title": "Durchflussstörung",
+    "cause": "Unzureichender Wasserdurchfluss. Wasserdruck, Entlüftung, Schmutzfilter und Pumpe prüfen."
+  },
+  "7H-01": {
+    "title": "Allgemeine Durchflussstörung",
+    "cause": "Strömungsschalter schließt nicht; Schmutzfilter, Luft im System und Umwälzpumpe prüfen."
+  },
+  "7H-04": {
+    "title": "Durchflussstörung bei Warmwasser",
+    "cause": "Geringer Wasserdurchfluss bei Warmwasserbereitung. 3-Wege-Ventil und Druck prüfen."
+  },
+  "7H-05": {
+    "title": "Durchflussstörung beim Heizen",
+    "cause": "Geringer Wasserdurchfluss im Heizbetrieb. Ventile, Druck und Filter prüfen."
+  },
+  "7H-06": {
+    "title": "Durchflussstörung Kühlen/Abtauen",
+    "cause": "Geringer Wasserdurchfluss beim Kühlen oder Abtauen."
+  },
+  "7H-08": {
+    "title": "Durchflussstörung / Pumpenfehler",
+    "cause": "Abweichung der Umwälzpumpe im Betrieb. Pumpe, Stromversorgung und Wasserdruck prüfen."
+  },
+  "U0-00": {
+    "title": "Kältemittelmangel",
+    "cause": "Zu wenig Kältemittel oder Leckage im Kältekreis. Fachbetrieb kontaktieren."
+  },
+  "U2-*": {
+    "title": "Spannungsversorgungsfehler",
+    "cause": "Netzspannungsabfall oder Phasenfehler am Außengerät / Inverter."
+  },
+  "U2-00": {
+    "title": "Spannungsversorgungsfehler",
+    "cause": "Spannungseinbruch der Hauptstromversorgung oder Inverterplatine."
+  },
+  "U2-01": {
+    "title": "Unterspannung / Phasenfehler",
+    "cause": "Unterspannung oder Phasenunsymmetrie erkannt."
+  },
+  "U4-00": {
+    "title": "Kommunikationsfehler Innen/Außen",
+    "cause": "Datenverbindung zwischen Innen- und Außengerät unterbrochen."
+  },
+  "U5-00": {
+    "title": "Kommunikation Bedienteil",
+    "cause": "Verbindung zwischen Raumregler / MMI und Innengerät gestört."
+  },
+  "80-01": {
+    "title": "Rücklauffühler gestört",
+    "cause": "Temperaturfühler Wassereintritt am Außengerät fehlerhaft."
+  },
+  "81-00": {
+    "title": "Vorlauffühler (R2T) gestört",
+    "cause": "Temperaturfühler Wasseraustritt (R2T) fehlerhaft oder unterbrochen."
+  },
+  "89-*": {
+    "title": "Frostschutz Wärmetauscher",
+    "cause": "Frostschutz während Abtauen, Warmwasser oder Heizen ausgelöst."
+  },
+  "89-01": {
+    "title": "Frostschutz beim Abtauen",
+    "cause": "Wassertemperatur beim Abtauen zu stark abgesunken."
+  },
+  "89-02": {
+    "title": "Frostschutz bei Warmwasser",
+    "cause": "Frostschutz am Wärmetauscher während Warmwasserbetrieb."
+  },
+  "89-03": {
+    "title": "Frostschutz beim Heizen",
+    "cause": "Frostschutz am Wärmetauscher während Heizbetrieb."
+  },
+  "8F-00": {
+    "title": "Warmwasser-Vorlauf zu hoch",
+    "cause": "Ungewöhnlich hohe Austrittstemperatur im Warmwasserbetrieb."
+  },
+  "A5-00": {
+    "title": "Hochdruck- / Frostschutz Außengerät",
+    "cause": "Hochdruckspitze oder Frostschutz am Außengerät ausgelöst."
+  },
+  "AH-00": {
+    "title": "Desinfektionszyklus fehlgeschlagen",
+    "cause": "Legionellenschutz des Warmwasserspeichers nicht abgeschlossen."
+  },
+  "AJ-03": {
+    "title": "Warmwasser-Aufheizzeit überschritten",
+    "cause": "Speicher erreichte Solltemperatur nicht rechtzeitig."
+  },
+  "C0-00": {
+    "title": "Durchflusssensor defekt",
+    "cause": "Hardwarefehler oder Kurzschluss am Durchflusssensor."
+  },
+  "C4-00": {
+    "title": "Wärmetauscherfühler (R3T) defekt",
+    "cause": "Temperaturfühler am Wärmetauscher gestört."
+  },
+  "C5-00": {
+    "title": "Wärmetauscherfühler gestört",
+    "cause": "Kältemittel-/Wärmetauscherfühler außerhalb des Bereichs."
+  },
+  "E1-00": {
+    "title": "Platine Außengerät defekt",
+    "cause": "Interner Fehler der Inverterplatine im Außengerät."
+  },
+  "E3-00": {
+    "title": "Hochdruckschalter ausgelöst",
+    "cause": "Hochdruckschutz aktiv; Durchfluss und Entlüftung prüfen."
+  },
+  "E5-00": {
+    "title": "Verdichter überhitzt / blockiert",
+    "cause": "Inverter-Verdichter überhitzt oder blockiert."
+  },
+  "E6-00": {
+    "title": "Verdichter-Anlaufstörung",
+    "cause": "Verdichter startet nicht ordnungsgemäß."
+  },
+  "E7-00": {
+    "title": "Ventilator Außengerät gestört",
+    "cause": "Lüftermotor blockiert (Eis/Fremdkörper) oder defekt."
+  },
+  "FA-00": {
+    "title": "Hochdruckschalter aktiv",
+    "cause": "Ungewöhnlich hoher Druck im Kältekreis erkannt."
+  },
+  "HC-00": {
+    "title": "Speicherfühler (R5T) gestört",
+    "cause": "Warmwasserspeicher-Temperaturfühler defekt oder getrennt."
+  },
+  "HJ-10": {
+    "title": "Wasserdrucksensor gestört",
+    "cause": "Abweichung am hydraulischen Wasserdrucksensor."
+  }
+}

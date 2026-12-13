@@ -1,0 +1,65 @@
+{
+  "status": {
+    "heating": "CHAUFFAGE",
+    "cooling": "REFROIDISSEMENT",
+    "dhw": "EAU CHAUDE",
+    "standby": "VEILLE",
+    "off": "ARRÊT",
+    "error": "DÉFAUT [E]",
+    "warning": "ALERTE [W]",
+    "protection": "PROTECTION [P]",
+    "unavailable": "INDISPONIBLE"
+  },
+  "modes": {
+    "off": "Arrêt",
+    "heat": "Chauffer",
+    "cool": "Refroidir",
+    "auto": "Auto",
+    "heat_cool": "Auto",
+    "dry": "Déshumidifier",
+    "fan_only": "Ventiler"
+  },
+  "badges": {
+    "defrost": "DÉGIVRAGE",
+    "buh": "APPOINT",
+    "low_pressure": "PRESSION BASSE",
+    "code_prefix": "CODE"
+  },
+  "labels": {
+    "target": "Cible",
+    "off_sub": "Pompe à chaleur arrêtée",
+    "outside": "Ext.",
+    "boiler": "Ballon",
+    "room": "Pièce",
+    "flow": "Débit",
+    "pressure": "Pression",
+    "lwt": "Départ",
+    "rwt": "Retour",
+    "delta_t": "ΔT",
+    "compressor": "Compresseur",
+    "power": "Puissance",
+    "confirm_prompt": "Confirmer",
+    "write_failed": "Échec mise à jour",
+    "close": "Fermer",
+    "error_details": "Détails du défaut",
+    "cause": "Cause",
+    "peek_boiler_hint": "Toucher pour ballon",
+    "peek_room_hint": "Toucher pour pièce"
+  },
+  "aria": {
+    "more_info": "Plus d'infos",
+    "mode_menu": "Choisir le mode",
+    "decrease_temp": "Baisser la température",
+    "increase_temp": "Monter la température",
+    "decrease_heat": "Baisser la consigne chauffage",
+    "increase_heat": "Monter la consigne chauffage",
+    "decrease_cool": "Baisser la consigne froid",
+    "increase_cool": "Monter la consigne froid",
+    "decrease_boiler": "Baisser la consigne ballon",
+    "increase_boiler": "Monter la consigne ballon",
+    "slider_temp": "Température cible",
+    "slider_heat": "Consigne chauffage",
+    "slider_cool": "Consigne refroidissement",
+    "slider_boiler": "Consigne ballon ECS"
+  }
+}

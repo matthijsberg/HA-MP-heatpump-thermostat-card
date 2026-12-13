@@ -1,0 +1,31 @@
+{
+  "name": "heatpump-thermostat-card",
+  "version": "0.1.0",
+  "description": "Nest-inspired segmented precision thermostat card for Home Assistant heat pumps with DHW, frosted Defrost, dual-range Auto, and standalone multilingual Daikin P1P2 error decoding.",
+  "type": "module",
+  "main": "dist/heatpump-thermostat-card.js",
+  "license": "MIT",
+  "scripts": {
+    "build": "node esbuild.config.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "node tests/e2e/run-e2e.mjs",
+    "check": "npm run typecheck && npm run build && npm test && npm run test:e2e"
+  },
+  "keywords": [
+    "home-assistant",
+    "lovelace",
+    "hacs",
+    "thermostat",
+    "heatpump",
+    "daikin",
+    "p1p2"
+  ],
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "jsdom": "^26.0.0",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}

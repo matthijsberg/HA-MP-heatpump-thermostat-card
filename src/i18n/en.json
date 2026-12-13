@@ -1,0 +1,65 @@
+{
+  "status": {
+    "heating": "HEATING",
+    "cooling": "COOLING",
+    "dhw": "HOT WATER",
+    "standby": "STANDBY",
+    "off": "OFF",
+    "error": "FAULT [E]",
+    "warning": "WARNING [W]",
+    "protection": "PROTECTION [P]",
+    "unavailable": "UNAVAILABLE"
+  },
+  "modes": {
+    "off": "Off",
+    "heat": "Heat",
+    "cool": "Cool",
+    "auto": "Auto",
+    "heat_cool": "Auto",
+    "dry": "Dry",
+    "fan_only": "Fan"
+  },
+  "badges": {
+    "defrost": "DEFROST",
+    "buh": "BUH",
+    "low_pressure": "LOW PRESSURE",
+    "code_prefix": "CODE"
+  },
+  "labels": {
+    "target": "Target",
+    "off_sub": "Heat pump off",
+    "outside": "Outside",
+    "boiler": "Boiler",
+    "room": "Room",
+    "flow": "Flow",
+    "pressure": "Pressure",
+    "lwt": "Leaving",
+    "rwt": "Return",
+    "delta_t": "ΔT",
+    "compressor": "Compressor",
+    "power": "Power",
+    "confirm_prompt": "Confirm",
+    "write_failed": "Update failed",
+    "close": "Close",
+    "error_details": "Fault details",
+    "cause": "Cause",
+    "peek_boiler_hint": "Tap for boiler",
+    "peek_room_hint": "Tap for room"
+  },
+  "aria": {
+    "more_info": "More info",
+    "mode_menu": "Select mode",
+    "decrease_temp": "Decrease temperature",
+    "increase_temp": "Increase temperature",
+    "decrease_heat": "Decrease heating target",
+    "increase_heat": "Increase heating target",
+    "decrease_cool": "Decrease cooling target",
+    "increase_cool": "Increase cooling target",
+    "decrease_boiler": "Decrease boiler target",
+    "increase_boiler": "Increase boiler target",
+    "slider_temp": "Target temperature",
+    "slider_heat": "Heating target temperature",
+    "slider_cool": "Cooling target temperature",
+    "slider_boiler": "Boiler target temperature"
+  }
+}

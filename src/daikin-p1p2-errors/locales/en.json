@@ -1,0 +1,138 @@
+{
+  "_unknown": {
+    "title": "Unknown fault",
+    "cause": "Check the Daikin indoor MMI controller or service manual for this error code."
+  },
+  "7H-*": {
+    "title": "Water flow error",
+    "cause": "Insufficient water circulation. Check system pressure, air vents, strainer filter, and pump."
+  },
+  "7H-01": {
+    "title": "General flow error",
+    "cause": "Flow switch did not close; inspect strainer filter, trapped air, and circulation pump."
+  },
+  "7H-04": {
+    "title": "Flow error during DHW",
+    "cause": "Insufficient water flow during domestic hot water heating. Check 3-way valve and pressure."
+  },
+  "7H-05": {
+    "title": "Flow error during heating",
+    "cause": "Insufficient water flow during space heating. Check zone valves, pressure, and filter."
+  },
+  "7H-06": {
+    "title": "Flow error during cooling/defrost",
+    "cause": "Insufficient water flow during cooling or defrost cycle. Check pressure and circulation."
+  },
+  "7H-08": {
+    "title": "Flow error / Pump abnormality",
+    "cause": "Circulation pump feedback abnormality during operation. Inspect pump, wiring, and water pressure."
+  },
+  "U0-00": {
+    "title": "Refrigerant shortage",
+    "cause": "Low refrigerant charge or circuit leak. Contact a certified HVAC technician."
+  },
+  "U2-*": {
+    "title": "Power supply abnormality",
+    "cause": "Mains voltage drop, surge, or phase imbalance on the outdoor unit or inverter PCB."
+  },
+  "U2-00": {
+    "title": "Power supply abnormality",
+    "cause": "Main power supply voltage drop or inverter PCB voltage fault."
+  },
+  "U2-01": {
+    "title": "Supply undervoltage / imbalance",
+    "cause": "Mains undervoltage or phase imbalance detected."
+  },
+  "U4-00": {
+    "title": "Indoor/outdoor communication error",
+    "cause": "Transmission lost between indoor hydrobox and outdoor unit. Check cabling and breakers."
+  },
+  "U5-00": {
+    "title": "User interface communication error",
+    "cause": "Communication lost between room controller / MMI and indoor unit."
+  },
+  "80-01": {
+    "title": "Entering water sensor fault",
+    "cause": "Outdoor unit return water thermistor abnormality."
+  },
+  "81-00": {
+    "title": "Leaving water sensor fault",
+    "cause": "Leaving water thermistor (R2T) abnormality or open circuit."
+  },
+  "89-*": {
+    "title": "Heat exchanger freeze protection",
+    "cause": "Freeze-up protection triggered during defrost, DHW, or heating. Verify water flow."
+  },
+  "89-01": {
+    "title": "Freeze protection during defrost",
+    "cause": "Water temperature dropped too low during defrost. Check flow rate and buffer volume."
+  },
+  "89-02": {
+    "title": "Freeze protection during DHW",
+    "cause": "Heat exchanger freeze protection triggered during hot water operation."
+  },
+  "89-03": {
+    "title": "Freeze protection during heating",
+    "cause": "Heat exchanger freeze protection triggered during space heating."
+  },
+  "8F-00": {
+    "title": "DHW outlet temperature too high",
+    "cause": "Abnormal increase in leaving water temperature during DHW operation."
+  },
+  "A5-00": {
+    "title": "High pressure / freeze protection",
+    "cause": "Outdoor unit high-pressure peak cut or freeze protection activated."
+  },
+  "AH-00": {
+    "title": "Disinfection cycle failed",
+    "cause": "DHW tank disinfection function did not complete successfully."
+  },
+  "AJ-03": {
+    "title": "DHW heat-up time exceeded",
+    "cause": "DHW tank took too long to reach target temperature. Check draw-off or backup heater."
+  },
+  "C0-00": {
+    "title": "Flow sensor malfunction",
+    "cause": "Flow sensor hardware fault or wiring short."
+  },
+  "C4-00": {
+    "title": "Heat exchanger sensor (R3T) fault",
+    "cause": "Heat exchanger thermistor fault or disconnected lead."
+  },
+  "C5-00": {
+    "title": "Heat exchanger thermistor fault",
+    "cause": "Refrigerant/exchanger temperature sensor out of range."
+  },
+  "E1-00": {
+    "title": "Outdoor PCB defect",
+    "cause": "Internal malfunction on outdoor unit inverter PCB."
+  },
+  "E3-00": {
+    "title": "High pressure switch activated",
+    "cause": "High-pressure protection tripped; verify water circulation and air bleed."
+  },
+  "E5-00": {
+    "title": "Compressor overheat / lock",
+    "cause": "Inverter compressor motor overheated or locked."
+  },
+  "E6-00": {
+    "title": "Compressor startup fault",
+    "cause": "Compressor failed to start normally; inspect power supply and inverter."
+  },
+  "E7-00": {
+    "title": "Outdoor fan motor fault",
+    "cause": "Outdoor unit fan motor blocked (ice/debris) or defective."
+  },
+  "FA-00": {
+    "title": "High pressure switch tripped",
+    "cause": "Abnormally high discharge pressure detected in refrigerant circuit."
+  },
+  "HC-00": {
+    "title": "DHW tank sensor fault",
+    "cause": "Tank temperature sensor (R5T) malfunction or disconnected."
+  },
+  "HJ-10": {
+    "title": "Water pressure sensor fault",
+    "cause": "Hydraulic water pressure sensor abnormality."
+  }
+}

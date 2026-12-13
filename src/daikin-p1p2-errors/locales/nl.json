@@ -1,0 +1,138 @@
+{
+  "_unknown": {
+    "title": "Onbekende storing",
+    "cause": "Raadpleeg het Daikin binnenpaneel (MMI) of de installateurshandleiding voor deze code."
+  },
+  "7H-*": {
+    "title": "Debietstoring",
+    "cause": "Onvoldoende waterdoorstroming. Controleer waterdruk, ontluchting, vuilfilter en circulatiepomp."
+  },
+  "7H-01": {
+    "title": "Algemene debietstoring",
+    "cause": "Flowschakelaar sluit niet; controleer vuilfilter, lucht in leidingen en circulatiepomp."
+  },
+  "7H-04": {
+    "title": "Debietstoring tijdens SWW",
+    "cause": "Onvoldoende waterdoorstroming tijdens warmwaterbereiding. Controleer driewegklep en druk."
+  },
+  "7H-05": {
+    "title": "Debietstoring tijdens CV",
+    "cause": "Onvoldoende waterdoorstroming tijdens ruimteverwarming. Controleer afsluiters, druk en filter."
+  },
+  "7H-06": {
+    "title": "Debietstoring tijdens koelen/defrost",
+    "cause": "Onvoldoende waterdoorstroming tijdens koelen of ontdooien. Controleer druk en circulatie."
+  },
+  "7H-08": {
+    "title": "Debietstoring / Pomp afwijking",
+    "cause": "Circulatiepomp meldt afwijking of gebrek aan feedback tijdens werking. Controleer pomp, voeding en waterdruk."
+  },
+  "U0-00": {
+    "title": "Koudemiddel tekort",
+    "cause": "Onvoldoende koudemiddel of lekkage in het circuit. Neem contact op met een F-gassen monteur."
+  },
+  "U2-*": {
+    "title": "Voedingsspanning afwijking",
+    "cause": "Netspanning te laag/hoog of faseprobleem op de buitenunit of printplaat."
+  },
+  "U2-00": {
+    "title": "Voedingsspanning afwijking",
+    "cause": "Netspanningsdip of afwijking op de hoofdvoeding van de inverter."
+  },
+  "U2-01": {
+    "title": "Voedingsspanning te laag/onbalans",
+    "cause": "Spanningsval of fase-onbalans op de elektrische aansluiting."
+  },
+  "U4-00": {
+    "title": "Communicatiestoring binnen/buiten",
+    "cause": "Geen datacommunicatie tussen binnendeel en buitendeel. Controleer bekabeling en zekeringen."
+  },
+  "U5-00": {
+    "title": "Communicatie bedieningspaneel",
+    "cause": "Verbinding tussen kamerthermostaat / MMI en binnendeel onderbroken."
+  },
+  "80-01": {
+    "title": "Sensor inkomend water storing",
+    "cause": "Temperatuursensor retourwater (buitendeel) defect of los."
+  },
+  "81-00": {
+    "title": "Sensor uittredend water storing",
+    "cause": "Aanvoerwatersensor (R2T) afwijkend of onderbroken."
+  },
+  "89-*": {
+    "title": "Warmtewisselaar vorstbeveiliging",
+    "cause": "Vorstbeveiliging geactiveerd tijdens defrost, SWW of verwarmen. Controleer waterdebiet."
+  },
+  "89-01": {
+    "title": "Vorstbeveiliging tijdens defrost",
+    "cause": "Watertemperatuur te ver gezakt tijdens ontdooien. Controleer waterflow en systeemvolume."
+  },
+  "89-02": {
+    "title": "Vorstbeveiliging tijdens SWW",
+    "cause": "Bevriezingsrisico wisselaar tijdens warmwaterbedrijf."
+  },
+  "89-03": {
+    "title": "Vorstbeveiliging tijdens CV",
+    "cause": "Bevriezingsrisico wisselaar tijdens ruimteverwarming."
+  },
+  "8F-00": {
+    "title": "Watertemperatuur SWW te hoog",
+    "cause": "Uittredende watertemperatuur tijdens warmwaterbereiding te hoog."
+  },
+  "A5-00": {
+    "title": "Hogedruk / vorstbeveiliging buitenunit",
+    "cause": "Buitenunit hogedrukpiek of vorstbeveiliging aangesproken."
+  },
+  "AH-00": {
+    "title": "Desinfectiecyclus mislukt",
+    "cause": "Legionella-/desinfectiecyclus van het boilervat niet volledig afgerond."
+  },
+  "AJ-03": {
+    "title": "SWW opwarmtijd overschreden",
+    "cause": "Boilervat bereikte doeltemperatuur niet binnen maximale tijd. Controleer warmteafname of BUH."
+  },
+  "C0-00": {
+    "title": "Flowsensor storing",
+    "cause": "Hardwarestoring of kortsluiting in de flowsensor."
+  },
+  "C4-00": {
+    "title": "Wisselaarsensor (R3T) storing",
+    "cause": "Temperatuursensor warmtewisselaar defect of los."
+  },
+  "C5-00": {
+    "title": "Wisselaarsensor storing",
+    "cause": "Temperatuursensor koudemiddel/wisselaar buiten bereik."
+  },
+  "E1-00": {
+    "title": "Printplaat buitenunit defect",
+    "cause": "Interne fout op de inverter-printplaat van het buitendeel."
+  },
+  "E3-00": {
+    "title": "Hogedrukschakelaar aangesproken",
+    "cause": "Hogedrukbeveiliging geactiveerd; controleer doorstroming en ontluchting."
+  },
+  "E5-00": {
+    "title": "Compressor oververhitting / blokkade",
+    "cause": "Invertercompressor oververhit of geblokkeerd."
+  },
+  "E6-00": {
+    "title": "Compressor opstartstoring",
+    "cause": "Compressor start niet normaal op; controleer voeding en inverter."
+  },
+  "E7-00": {
+    "title": "Buitenunit ventilator storing",
+    "cause": "Ventilatormotor buitendeel geblokkeerd (ijs/obstakel) of defect."
+  },
+  "FA-00": {
+    "title": "Hogedrukschakelaar actief",
+    "cause": "Abnormaal hoge persdruk gedetecteerd in het koudemiddelcircuit."
+  },
+  "HC-00": {
+    "title": "Boilertemperatuursensor storing",
+    "cause": "Boilersensor (R5T) defect, los of buiten meetbereik."
+  },
+  "HJ-10": {
+    "title": "Waterdruksensor storing",
+    "cause": "Druksensor cv-circuit defect of verkeerde meetwaarde."
+  }
+}
