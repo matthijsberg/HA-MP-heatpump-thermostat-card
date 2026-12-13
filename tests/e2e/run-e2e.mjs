@@ -104,6 +104,7 @@ const HARNESS_HTML = `<!DOCTYPE html>
         state: 'heat',
         attributes: {
           supported_features: 1,
+          hvac_modes: ['off', 'heat'],
           current_temperature: 46.5,
           temperature: 50,
           min_temp: 30,
@@ -197,20 +198,22 @@ const HARNESS_HTML = `<!DOCTYPE html>
         },
       },
       {
-        label: '5. UIT (Volledig grijs vs. Stand-by)',
+        label: '5. Zomerstand: CV UIT (Alleen heet water aan)',
         patch: {
           'climate.hp_room': { state: 'off', attributes: { hvac_action: 'off' } },
-          'select.hp_action': { state: 'off' },
+          'select.hp_action': { state: 'standby' },
           'sensor.hp_power': { state: '12' },
+          'sensor.hp_outside': { state: '21.5' },
         },
       },
       {
-        label: '6. Daikin P1P2 Storing (7H-08)',
+        label: '6. Alles UIT + 2-rijs Modus-menu (CV & DHW)',
+        openMenu: true,
         patch: {
-          'sensor.hp_err1': { state: '0x01' },
-          'sensor.hp_err2': { state: '0xCB' },
-          'sensor.hp_errsub': { state: '0x20' },
-          'sensor.hp_flow': { state: '0.0' },
+          'climate.hp_room': { state: 'off', attributes: { hvac_action: 'off' } },
+          'climate.hp_dhw': { state: 'off' },
+          'select.hp_action': { state: 'off' },
+          'sensor.hp_power': { state: '8' },
         },
       },
     ];
@@ -262,6 +265,9 @@ const HARNESS_HTML = `<!DOCTYPE html>
       card.hass = hass;
       cell.append(lbl, card);
       grid.appendChild(cell);
+      if (sc.openMenu && mode !== 'assert') {
+        card.shadowRoot.querySelector('.center-orb').click();
+      }
       mounted.push({ sc, card, hass });
     }
 
@@ -323,11 +329,21 @@ const HARNESS_HTML = `<!DOCTYPE html>
       roomBtn.click();
       assert('dhw_footer_toggles_to_room_temp', dhwCard.shadowRoot.querySelector('.center-temp').textContent.includes('18,6'));
 
-      // 6. Error diagnostic popover
-      const errCard = mounted[5].card;
-      errCard.shadowRoot.querySelector('.sub-badge.kind-error').click();
-      const pop = errCard.shadowRoot.querySelector('.error-popover');
-      assert('error_popover_opens', Boolean(pop) && pop.textContent.includes('7H-08'));
+      // 6. Summer mode (CV UIT / Alleen heet water) + 2-row All Off menu
+      const summerCard = mounted[4].card;
+      assert(
+        'summer_mode_shows_cv_uit_and_dhw_only',
+        summerCard.shadowRoot.querySelector('.sym-top').textContent.includes('CV UIT') &&
+          summerCard.shadowRoot.querySelector('.target-line').textContent.includes('Alleen heet water'),
+      );
+      const allOffCard = mounted[5].card;
+      allOffCard.shadowRoot.querySelector('.center-orb').click();
+      assert('popup_has_2_rows_for_dhw_off', Boolean(allOffCard.shadowRoot.querySelector('.mode-popup.has-dhw-row')));
+      assert(
+        'all_off_shows_alles_uit_and_boiler_uit',
+        allOffCard.shadowRoot.querySelector('.target-line').textContent.includes('Alles uit') &&
+          allOffCard.shadowRoot.querySelector('.card-footer').textContent.includes('(uit)'),
+      );
 
       // 7. Touch scroll protection: touch pointerdown on SVG body (not grab-handle) must NOT write
       const svgEl = mounted[0].card.shadowRoot.querySelector('.dial-svg');

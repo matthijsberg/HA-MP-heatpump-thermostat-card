@@ -325,6 +325,75 @@ export class HeatpumpThermostatCard extends HTMLElement {
     this.render();
   }
 
+  private toggleDhwPower(): void {
+    if (!this._hass || !this._config?.dhwClimate || !this._lastResolved) return;
+    const isCurrentlyOn = this._lastResolved.dhwEnabled === true;
+    const targetMode = isCurrentlyOn ? 'off' : 'heat';
+    const confirmKey = 'dhw_off';
+
+    if (targetMode === 'off' && this._config.confirmModes.has('off') && this._confirmMode !== confirmKey) {
+      this._confirmMode = confirmKey;
+      this.armConfirmTimer();
+      const tr = getTranslations(this._lastResolved.locale);
+      this.announce(`${tr.labels.confirm_prompt} ${tr.labels.dhw_toggle_off}?`);
+      this.render();
+      return;
+    }
+
+    this._confirmMode = null;
+    this._confirmFocused = false;
+    this.clearConfirmTimer();
+    this._menuOpen = false;
+
+    void this._hass
+      .callService('climate', 'set_hvac_mode', {
+        entity_id: this._config.dhwClimate,
+        hvac_mode: targetMode,
+      })
+      .catch(() => this.render());
+    this.render();
+  }
+
+  private turnAllOff(): void {
+    if (!this._hass || !this._config || !this._lastResolved) return;
+    const confirmKey = 'all_off';
+
+    // Always require 2-tap confirmation for "All Off" (both Space + DHW)
+    if (this._confirmMode !== confirmKey) {
+      this._confirmMode = confirmKey;
+      this.armConfirmTimer();
+      const tr = getTranslations(this._lastResolved.locale);
+      this.announce(`${tr.labels.confirm_prompt} ${tr.labels.all_off_action}?`);
+      this.render();
+      return;
+    }
+
+    this._confirmMode = null;
+    this._confirmFocused = false;
+    this.clearConfirmTimer();
+    this._menuOpen = false;
+
+    const calls: Promise<unknown>[] = [];
+    if (this._lastResolved.availableModes.includes('off') && this._lastResolved.roomHvacMode !== 'off') {
+      calls.push(
+        this._hass.callService('climate', 'set_hvac_mode', {
+          entity_id: this._config.entity,
+          hvac_mode: 'off',
+        }),
+      );
+    }
+    if (this._config.dhwClimate && this._lastResolved.dhwSupportsOff && this._lastResolved.dhwEnabled !== false) {
+      calls.push(
+        this._hass.callService('climate', 'set_hvac_mode', {
+          entity_id: this._config.dhwClimate,
+          hvac_mode: 'off',
+        }),
+      );
+    }
+    void Promise.allSettled(calls).then(() => this.render());
+    this.render();
+  }
+
   private modeLabel(mode: string, tr: ReturnType<typeof getTranslations>): string {
     const map = tr.modes as Record<string, string>;
     return Object.prototype.hasOwnProperty.call(map, mode) ? map[mode]! : mode;
@@ -397,6 +466,16 @@ export class HeatpumpThermostatCard extends HTMLElement {
     }
 
     if (st.activeView === 'dhw') {
+      if (st.dhwEnabled === false && st.actionKind === 'off') {
+        return {
+          tempColor: cOff,
+          statusColor: cOff,
+          subColor: cMuted,
+          statusIcon: 'power',
+          statusText: tr.status.boiler_off,
+          fadeClass: 'fade-none',
+        };
+      }
       const active = st.actionKind === 'dhw';
       return {
         tempColor: active ? cDhw : cNeutral,
@@ -409,12 +488,13 @@ export class HeatpumpThermostatCard extends HTMLElement {
     }
 
     if (st.ringMode === 'off') {
+      const isSummerDhwOnly = st.offCombination === 'space_only';
       return {
         tempColor: cOff,
         statusColor: cOff,
-        subColor: cMuted,
+        subColor: isSummerDhwOnly ? cDhwSub : cMuted,
         statusIcon: 'power',
-        statusText: tr.status.off,
+        statusText: isSummerDhwOnly ? tr.status.space_off : tr.status.off,
         fadeClass: 'fade-none',
       };
     }
@@ -572,7 +652,15 @@ export class HeatpumpThermostatCard extends HTMLElement {
     } else if (st.ringMode === 'error') {
       tgtLine.textContent = '';
     } else if (st.ringMode === 'off') {
-      tgtLine.textContent = tr.labels.off_sub;
+      if (st.activeView === 'dhw') {
+        tgtLine.textContent = tr.labels.dhw_toggle_off;
+      } else if (st.offCombination === 'space_only') {
+        tgtLine.textContent = tr.labels.dhw_only_sub;
+      } else if (st.dhwEnabled !== null) {
+        tgtLine.textContent = tr.labels.all_off_sub;
+      } else {
+        tgtLine.textContent = tr.labels.off_sub;
+      }
     } else if (st.targetSpec.uiKind === 'dual' && eff.low !== null && eff.high !== null) {
       const cHeat = isLight ? '#EA580C' : '#FB923C';
       const cCool = isLight ? '#0284C7' : '#38BDF8';
@@ -989,9 +1077,11 @@ export class HeatpumpThermostatCard extends HTMLElement {
     tr: ReturnType<typeof getTranslations>,
     isLight: boolean,
   ): HTMLElement {
-    const popup = el('div', 'mode-popup');
+    const showDhwRow = st.dhwSupportsOff && Boolean(this._config?.dhwClimate);
+    const popup = el('div', `mode-popup${showDhwRow ? ' has-dhw-row' : ''}`);
     popup.setAttribute('role', 'menu');
 
+    const row1 = el('div', 'pop-row');
     st.availableModes.forEach((mode, idx) => {
       const isActive = st.roomHvacMode === mode;
       const isConfirm = this._confirmMode === mode;
@@ -1026,8 +1116,85 @@ export class HeatpumpThermostatCard extends HTMLElement {
         }
       });
 
-      popup.appendChild(item);
+      row1.appendChild(item);
     });
+    popup.appendChild(row1);
+
+    if (showDhwRow) {
+      popup.appendChild(el('div', 'pop-divider'));
+      const row2 = el('div', 'pop-row');
+
+      // DHW independent On/Off toggle
+      const dhwOn = st.dhwEnabled === true;
+      const isDhwConfirm = this._confirmMode === 'dhw_off';
+      const dhwBtn = el(
+        'button',
+        `pop-item${dhwOn && !isDhwConfirm ? ' is-dhw-on' : ''}${isDhwConfirm ? ' is-confirm' : ''}`,
+      );
+      dhwBtn.type = 'button';
+      dhwBtn.setAttribute('role', 'menuitemcheckbox');
+      dhwBtn.setAttribute('aria-checked', String(dhwOn));
+      const cDhw = isLight ? '#7C3AED' : '#C084FC';
+      const cMuted = isLight ? '#64748B' : '#9CA3AF';
+      dhwBtn.appendChild(createIcon('drop', 14, dhwOn ? cDhw : cMuted));
+      const dhwTxt = isDhwConfirm
+        ? `${tr.labels.confirm_prompt} ${tr.labels.dhw_toggle_off}?`
+        : dhwOn
+          ? tr.labels.dhw_toggle_on
+          : tr.labels.dhw_toggle_off;
+      dhwBtn.appendChild(el('span', undefined, dhwTxt));
+      dhwBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        this.toggleDhwPower();
+      });
+      dhwBtn.addEventListener('focus', () => {
+        if (this._confirmMode === 'dhw_off') this._confirmFocused = true;
+      });
+      dhwBtn.addEventListener('blur', () => {
+        if (this._confirmMode === 'dhw_off') {
+          this._confirmFocused = false;
+          this.armConfirmTimer();
+        }
+      });
+      row2.appendChild(dhwBtn);
+
+      // Quick "All Off" button (always 2-tap confirmed)
+      if (st.availableModes.includes('off')) {
+        const isAllConfirm = this._confirmMode === 'all_off';
+        const allBtn = el(
+          'button',
+          `pop-item is-all-off${isAllConfirm ? ' is-confirm' : ''}`,
+        );
+        allBtn.type = 'button';
+        allBtn.setAttribute('role', 'menuitem');
+        allBtn.appendChild(createIcon('power', 14, isAllConfirm ? 'currentColor' : cMuted));
+        allBtn.appendChild(
+          el(
+            'span',
+            undefined,
+            isAllConfirm
+              ? `${tr.labels.confirm_prompt} ${tr.labels.all_off_action}?`
+              : tr.labels.all_off_action,
+          ),
+        );
+        allBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          this.turnAllOff();
+        });
+        allBtn.addEventListener('focus', () => {
+          if (this._confirmMode === 'all_off') this._confirmFocused = true;
+        });
+        allBtn.addEventListener('blur', () => {
+          if (this._confirmMode === 'all_off') {
+            this._confirmFocused = false;
+            this.armConfirmTimer();
+          }
+        });
+        row2.appendChild(allBtn);
+      }
+
+      popup.appendChild(row2);
+    }
 
     return popup;
   }

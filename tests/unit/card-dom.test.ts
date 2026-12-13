@@ -201,6 +201,73 @@ describe('HeatpumpThermostatCard DOM, Accessibility, XSS & Lifecycle', () => {
     expect(pop?.textContent).toContain('1,40 bar');
   });
 
+  it('shows 2-row mode popup with DHW toggle and 2-tap All Off when dhw_climate supports off', async () => {
+    const card = document.createElement('heatpump-thermostat-card') as HeatpumpThermostatCard;
+    document.body.appendChild(card);
+    const statesWithDhwOff: Record<string, HassEntity> = {
+      ...FULL_STATES,
+      'climate.hp_dhw': {
+        ...FULL_STATES['climate.hp_dhw']!,
+        attributes: {
+          ...FULL_STATES['climate.hp_dhw']!.attributes,
+          hvac_modes: ['off', 'heat'],
+        },
+      },
+    };
+    const hass = makeHass(statesWithDhwOff);
+    card.setConfig({
+      entity: 'climate.hp_room',
+      dhw_climate: 'climate.hp_dhw',
+      confirm_modes: ['cool', 'off'],
+    });
+    card.hass = hass;
+
+    // Open mode popup -> has 2 rows (Space modes + DHW toggle + Alles uit)
+    card.shadowRoot!.querySelector<HTMLButtonElement>('.center-orb')!.click();
+    const popup = card.shadowRoot!.querySelector('.mode-popup.has-dhw-row')!;
+    expect(popup).not.toBeNull();
+
+    // Tap "Alles uit" once -> asks confirmation, zero calls yet
+    const allOffBtn = Array.from(popup.querySelectorAll<HTMLButtonElement>('.pop-item')).find((b) =>
+      b.textContent?.includes('Alles uit'),
+    )!;
+    allOffBtn.click();
+    expect(hass.callService).not.toHaveBeenCalled();
+
+    // Second tap confirms -> sets BOTH room and DHW to 'off'!
+    const confirmAll = card.shadowRoot!.querySelector<HTMLButtonElement>('.pop-item.is-confirm')!;
+    confirmAll.click();
+    await Promise.resolve();
+
+    expect(hass.callService).toHaveBeenCalledTimes(2);
+    expect(hass.callService).toHaveBeenCalledWith('climate', 'set_hvac_mode', {
+      entity_id: 'climate.hp_room',
+      hvac_mode: 'off',
+    });
+    expect(hass.callService).toHaveBeenCalledWith('climate', 'set_hvac_mode', {
+      entity_id: 'climate.hp_dhw',
+      hvac_mode: 'off',
+    });
+  });
+
+  it('renders CV UIT + Alleen heet water in Summer mode (Space off, DHW on)', () => {
+    const card = document.createElement('heatpump-thermostat-card') as HeatpumpThermostatCard;
+    document.body.appendChild(card);
+    card.setConfig({
+      entity: 'climate.hp_room',
+      dhw_climate: 'climate.hp_dhw',
+      action_entity: 'select.hp_action',
+    });
+    card.hass = makeHass({
+      ...FULL_STATES,
+      'climate.hp_room': { ...FULL_STATES['climate.hp_room']!, state: 'off' },
+      'select.hp_action': { entity_id: 'select.hp_action', state: 'standby', attributes: {} },
+    });
+
+    expect(card.shadowRoot!.querySelector('.sym-top')?.textContent).toContain('CV UIT');
+    expect(card.shadowRoot!.querySelector('.target-line')?.textContent).toContain('Alleen heet water');
+  });
+
   it('editor preserves nested YAML-only keys (action_map, confirm_modes) on config-changed', () => {
     const editor = document.createElement('heatpump-thermostat-card-editor') as HeatpumpThermostatCardEditor;
     document.body.appendChild(editor);

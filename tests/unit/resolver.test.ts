@@ -400,6 +400,75 @@ describe('resolveCardState (precedence, DHW, Standby vs Off, Defrost, Errors, Un
     expect(st.defrostActive).toBe(true);
   });
 
+  it('resolves all 4 independent Space / DHW off combinations cleanly', () => {
+    const dhwWithOff: HassEntity = {
+      ...baseStates['climate.hp_dhw']!,
+      attributes: {
+        ...baseStates['climate.hp_dhw']!.attributes,
+        hvac_modes: ['off', 'heat'],
+      },
+    };
+
+    // 1. Space ON + DHW ON
+    const bothOn = resolveCardState(makeHass({ ...baseStates, 'climate.hp_dhw': dhwWithOff }), baseConfig);
+    expect(bothOn.offCombination).toBe('none');
+    expect(bothOn.dhwEnabled).toBe(true);
+    expect(bothOn.dhwSupportsOff).toBe(true);
+
+    // 2. Space OFF + DHW ON (Summer mode: CV UIT / Alleen heet water)
+    const summer = resolveCardState(
+      makeHass({
+        ...baseStates,
+        'climate.hp_room': { ...baseStates['climate.hp_room']!, state: 'off' },
+        'select.hp_action': { entity_id: 'select.hp_action', state: 'standby', attributes: {} },
+        'climate.hp_dhw': dhwWithOff,
+      }),
+      baseConfig,
+    );
+    expect(summer.ringMode).toBe('off');
+    expect(summer.offCombination).toBe('space_only');
+    expect(summer.dhwEnabled).toBe(true);
+
+    // 3. Space ON + DHW OFF (footer marks Boiler as "(uit)" and boiler peek shows BOILER UIT)
+    const dhwOff = resolveCardState(
+      makeHass({
+        ...baseStates,
+        'climate.hp_dhw': { ...dhwWithOff, state: 'off' },
+      }),
+      baseConfig,
+    );
+    expect(dhwOff.ringMode).toBe('heat');
+    expect(dhwOff.offCombination).toBe('dhw_only');
+    expect(dhwOff.dhwEnabled).toBe(false);
+    expect(dhwOff.footerItems.find((i) => i.key === 'boiler')?.value).toContain('(uit)');
+
+    const dhwOffPeek = resolveCardState(
+      makeHass({
+        ...baseStates,
+        'climate.hp_dhw': { ...dhwWithOff, state: 'off' },
+      }),
+      baseConfig,
+      { viewOverride: 'dhw' },
+    );
+    expect(dhwOffPeek.activeView).toBe('dhw');
+    expect(dhwOffPeek.ringMode).toBe('off');
+    expect(dhwOffPeek.actionKind).toBe('off');
+
+    // 4. Space OFF + DHW OFF (Alles uit)
+    const allOff = resolveCardState(
+      makeHass({
+        ...baseStates,
+        'climate.hp_room': { ...baseStates['climate.hp_room']!, state: 'off' },
+        'select.hp_action': { entity_id: 'select.hp_action', state: 'off', attributes: {} },
+        'climate.hp_dhw': { ...dhwWithOff, state: 'off' },
+      }),
+      baseConfig,
+    );
+    expect(allOff.ringMode).toBe('off');
+    expect(allOff.offCombination).toBe('all_off');
+    expect(allOff.dhwEnabled).toBe(false);
+  });
+
   it('respects Fahrenheit unit_system cleanly', () => {
     const st = resolveCardState(
       makeHass(

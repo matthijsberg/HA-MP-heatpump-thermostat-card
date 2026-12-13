@@ -491,13 +491,14 @@ button:focus-visible,
   background: rgba(239, 68, 68, 0.65);
 }
 
-/* Foldable mode popup */
+/* Foldable mode popup (1-row pill or 2-row stacked when DHW off-control is supported) */
 .mode-popup {
   position: absolute;
   bottom: 58px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
+  flex-direction: column;
   align-items: center;
   gap: 4px;
   padding: 5px 6px;
@@ -507,6 +508,34 @@ button:focus-visible,
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
   z-index: 20;
   white-space: nowrap;
+}
+
+.mode-popup.has-dhw-row {
+  border-radius: 18px;
+  padding: 6px 8px;
+  gap: 5px;
+}
+
+.pop-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.pop-divider {
+  width: 100%;
+  height: 1px;
+  background: var(--htc-divider);
+}
+
+.pop-item.is-dhw-on {
+  color: var(--htc-dhw);
+  background: rgba(192, 132, 252, 0.14);
+}
+
+.pop-item.is-all-off {
+  color: var(--htc-muted);
 }
 
 .pop-item {

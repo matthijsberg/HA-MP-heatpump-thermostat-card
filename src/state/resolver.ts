@@ -141,6 +141,7 @@ export function normalizeConfig(rawInput: CardConfig): NormalizedConfig {
   const buhEntity = optEntity(raw.buh_entity);
   const dhwClimate = optEntity(raw.dhw_climate);
   const dhwTempEntity = optEntity(raw.dhw_temp_entity);
+  const dhwEnabledEntity = optEntity(raw.dhw_enabled_entity);
   const errorCode1Entity = optEntity(raw.error_code1_entity);
   const errorCode2Entity = optEntity(raw.error_code2_entity);
   const errorSubcodeEntity = optEntity(raw.error_subcode_entity);
@@ -160,6 +161,7 @@ export function normalizeConfig(rawInput: CardConfig): NormalizedConfig {
     buhEntity,
     dhwClimate,
     dhwTempEntity,
+    dhwEnabledEntity,
     errorCode1Entity,
     errorCode2Entity,
     errorSubcodeEntity,
@@ -201,6 +203,7 @@ export function normalizeConfig(rawInput: CardConfig): NormalizedConfig {
     buhEntity,
     dhwClimate,
     dhwTempEntity,
+    dhwEnabledEntity,
     dhwControl,
     errorCodeFormat,
     errorCode1Entity,
@@ -501,7 +504,7 @@ export function resolveCardState(
 
   const buhActive = config.buhEntity ? isBinaryOn(hass.states[config.buhEntity]) : false;
 
-  // Boiler readings
+  // Boiler readings & independent DHW enabled/disabled state
   const boilerTemp =
     (isEntityAvailable(dhwTempSensor) ? toFiniteNumber(dhwTempSensor.state) : null) ??
     (isEntityAvailable(dhwClimateEntity)
@@ -510,6 +513,22 @@ export function resolveCardState(
   const boilerTarget = isEntityAvailable(dhwClimateEntity)
     ? toFiniteNumber(dhwClimateEntity.attributes?.temperature)
     : null;
+
+  const dhwEnabledEnt = config.dhwEnabledEntity ? hass.states[config.dhwEnabledEntity] : undefined;
+  let dhwEnabled: boolean | null = null;
+  if (isEntityAvailable(dhwClimateEntity)) {
+    dhwEnabled = dhwClimateEntity.state.trim().toLowerCase() !== 'off';
+  } else if (isEntityAvailable(dhwEnabledEnt)) {
+    dhwEnabled = isBinaryOn(dhwEnabledEnt);
+  }
+
+  const dhwModes =
+    isEntityAvailable(dhwClimateEntity) && Array.isArray(dhwClimateEntity.attributes?.hvac_modes)
+      ? dhwClimateEntity.attributes.hvac_modes
+          .map((m) => normalizeYamlToken(m))
+          .filter((m): m is string => m !== null)
+      : [];
+  const dhwSupportsOff = dhwModes.includes('off') && dhwModes.some((m) => m !== 'off');
 
   // Degraded unavailable primary climate entity
   if (!isEntityAvailable(roomEntity)) {
@@ -535,6 +554,9 @@ export function resolveCardState(
       roomTargetLabel: null,
       boilerTemp,
       boilerTarget,
+      dhwEnabled,
+      dhwSupportsOff,
+      offCombination: 'none',
       canPeekBoiler: false,
       canPeekRoom: false,
       defrostActive: false,
@@ -663,6 +685,18 @@ export function resolveCardState(
     roomTargetLabel = `${formatDecimal(roomLow, locale, 1, numFmt)}°`;
   }
 
+  // 4 independent Space / DHW off combinations:
+  // - space_only: Room OFF, DHW ON (Summer mode!)
+  // - dhw_only: Room ON, DHW OFF
+  // - all_off: Room OFF, DHW OFF (or no DHW configured and Room OFF)
+  // - none: Both ON
+  let offCombination: ResolvedCardState['offCombination'] = 'none';
+  if (roomMode === 'off') {
+    offCombination = dhwEnabled === true ? 'space_only' : 'all_off';
+  } else if (dhwEnabled === false) {
+    offCombination = 'dhw_only';
+  }
+
   // Visual Precedence (100% Total):
   // Error [E] > DHW view > Off (climate.state === 'off') > Active Heating/Cooling > Standby
   let ringMode: ResolvedCardState['ringMode'];
@@ -680,8 +714,13 @@ export function resolveCardState(
     ringMode = 'error';
     actionKind = 'error';
   } else if (activeView === 'dhw') {
-    ringMode = 'dhw';
-    actionKind = dhwActive ? 'dhw' : 'standby';
+    if (dhwEnabled === false && !dhwActive) {
+      ringMode = 'off';
+      actionKind = 'off';
+    } else {
+      ringMode = 'dhw';
+      actionKind = dhwActive ? 'dhw' : 'standby';
+    }
   } else if (roomMode === 'off') {
     ringMode = 'off';
     actionKind = 'off';
@@ -784,10 +823,11 @@ export function resolveCardState(
       }
     } else if (defrostActive && flowRate !== null) {
       if (boilerTemp !== null) {
+        const bVal = `${formatDecimal(boilerTemp, locale, 0, numFmt)}°${dhwEnabled === false ? ` (${tr.labels.boiler_off_tag})` : ''}`;
         footerItems.push({
           key: 'boiler',
           label: tr.labels.boiler,
-          value: `${formatDecimal(boilerTemp, locale, 0, numFmt)}°`,
+          value: bVal,
           interactive: canPeekBoiler ? 'toggle_boiler' : undefined,
         });
       }
@@ -805,10 +845,11 @@ export function resolveCardState(
         });
       }
       if (boilerTemp !== null) {
+        const bVal = `${formatDecimal(boilerTemp, locale, 0, numFmt)}°${dhwEnabled === false ? ` (${tr.labels.boiler_off_tag})` : ''}`;
         footerItems.push({
           key: 'boiler',
           label: tr.labels.boiler,
-          value: `${formatDecimal(boilerTemp, locale, 0, numFmt)}°`,
+          value: bVal,
           interactive: canPeekBoiler ? 'toggle_boiler' : undefined,
         });
       }
@@ -894,6 +935,9 @@ export function resolveCardState(
     roomTargetLabel,
     boilerTemp,
     boilerTarget,
+    dhwEnabled,
+    dhwSupportsOff,
+    offCombination,
     canPeekBoiler,
     canPeekRoom,
     defrostActive,

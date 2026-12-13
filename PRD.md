@@ -35,7 +35,9 @@ Home Assistant's built-in `thermostat` card (`hui-thermostat-card`) has three ke
 | **Range Auto / `heat_cool` (Standby)** | Dual-color ring: orange `<= low`, blue `>= high`, neutral deadband | Neutral temp (`21,8°`), `STAND-BY` | No green anywhere |
 | **Single-target `auto`** | Neutral-accent mode ring + single setpoint marker | Action color (`orange`/`blue`/`neutral`) | Supports single-setpoint `auto` entities |
 | **DHW (Hot Water Active)** | Purple ring on boiler scale (from `dhw_climate` min/max, default `30–60 °C`) | Purple boiler temp (`46,5°`), `HEET WATER`, `Doel 50°` | Footer swaps to `Room 18,6° / 20,5° · Outside · Power` |
-| **Off** | Fully desaturated grey ring, no active setpoint dot | Muted grey temp (`18,6°`), `UIT` | Controls disabled; clearly distinct from Standby |
+| **Off (Space OFF, DHW ON — Summer)** | Fully desaturated grey ring, no setpoint dot | Muted grey temp (`18,6°`), `CV UIT`, subtle purple `Alleen heet water` | Footer keeps clickable `Boiler 51°`; switches to purple DHW dial during boiler runs |
+| **Off (All Off — Space OFF, DHW OFF)** | Fully desaturated grey ring, no setpoint dot | Muted grey temp (`18,6°`), `UIT`, `Alles uit` | Footer shows muted `Boiler 51° (uit)` |
+| **Space ON, DHW OFF** | Normal Space mode ring | Normal Space action temp | Footer shows muted `Boiler 51° (uit)`; tapping boiler peek shows grey `BOILER UIT` |
 | **Defrost (Sub-State)** | **Frost-tipped ticks (Optie A):** primary mode inner base freezing radially to sky-ice/white tips + micro crystal glints + subtle CSS shimmer (disabled under `prefers-reduced-motion`); lighter glacier blue on Light mode | Preserves primary action temp color + icy `DEFROST` pill (snowflake + melt-drop icon) | Layered onto active heating/DHW |
 | **Error `[E]`** | Red segmented ring | Red temp + `CODE 7H-08` pill + translated short description | Tap badge opens diagnostic popover (cause, pressure, flow) |
 | **Warning `[W]` / Protection `[P]`** | Preserves normal mode ring | Preserves normal action temp + amber `[W]` or icy-amber `[P]` sub-badge (`CODE U4-00`) | Non-blocking alert badge; tap opens diagnostic popover |

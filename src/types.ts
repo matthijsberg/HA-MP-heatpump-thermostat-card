@@ -72,6 +72,7 @@ export interface CardConfig {
 
   dhw_climate?: string;
   dhw_temp_entity?: string;
+  dhw_enabled_entity?: string;
   dhw_control?: DhwControlMode;
 
   error_code_format?: ErrorCodeFormat;
@@ -114,6 +115,7 @@ export interface NormalizedConfig {
 
   dhwClimate?: string;
   dhwTempEntity?: string;
+  dhwEnabledEntity?: string;
   dhwControl: DhwControlMode;
 
   errorCodeFormat: ErrorCodeFormat;
@@ -205,6 +207,9 @@ export interface ResolvedCardState {
   /** Boiler summary */
   boilerTemp: number | null;
   boilerTarget: number | null;
+  dhwEnabled: boolean | null;
+  dhwSupportsOff: boolean;
+  offCombination: 'none' | 'space_only' | 'dhw_only' | 'all_off';
   canPeekBoiler: boolean;
   canPeekRoom: boolean;
 
