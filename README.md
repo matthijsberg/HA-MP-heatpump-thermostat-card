@@ -25,7 +25,7 @@ A zero-dependency, Nest-inspired segmented precision thermostat card for **Home 
 ## Installation (HACS / Marketplace)
 
 1. Open **HACS → Frontend → Custom repositories**.
-2. Add `https://github.com/matthijsberg/heatpump-thermostat-card` as category **Dashboard**.
+2. Add `https://github.com/matthijsberg/HA-MP-heatpump-thermostat-card` as category **Dashboard**.
 3. Install **Heatpump Thermostat Card** and reload Home Assistant.
 
 ## Quick Example (YAML)

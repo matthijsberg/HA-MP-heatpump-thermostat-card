@@ -3,8 +3,8 @@
 **Version:** `0.1.0`  
 **Status:** Architecture & Plan Review (Revision 3 — Council Hardened)  
 **Target Platform:** Home Assistant Lovelace / HACS (Marketplace) Custom Card  
-**Local Path:** `/config/projects/HomeAssistant-Marketplace/cards/heatpump-thermostat-card`  
-**Target Repository:** `matthijsberg/heatpump-thermostat-card` (Public, Open Source, MIT)
+**Local Path:** `/config/projects/HomeAssistant-Marketplace/cards/HA-MP-heatpump-thermostat-card`  
+**Target Repository:** `matthijsberg/HA-MP-heatpump-thermostat-card` (Public, Open Source, MIT)
 
 ---
 
@@ -291,5 +291,5 @@ compressor_entity: sensor.hc_mode_compressor_rpm
   - Secret/PII scan (`gitleaks` / git log grep), `npm audit`, `tsc --noEmit`, zero console errors in Chromium.
 - **Phase 6 (Gated Production Go-Live — requires explicit user approval):**
   - Pre-release smoke test on real HA frontend (editor discovery, YAML round-trip, live card render).
-  - Create public GitHub repo `matthijsberg/heatpump-thermostat-card`, tag `v0.1.0` + GitHub Release with `heatpump-thermostat-card.js` asset for HACS.
+  - Create public GitHub repo `matthijsberg/HA-MP-heatpump-thermostat-card`, tag `v0.1.0` + GitHub Release with `heatpump-thermostat-card.js` asset for HACS.
   - Install via HACS Custom Repository and configure on target HA dashboard (with backup saved first), adding native `off` support to the target MQTT HVAC entity if absent.
